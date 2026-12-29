@@ -1,0 +1,32 @@
+﻿:host { display:block; height:100%; }
+.movie-card { border:1px solid #e9e5df; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 7px 24px rgba(35,37,42,.045); transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease; }
+.movie-card:hover { transform:translateY(-4px); box-shadow:0 16px 38px rgba(35,37,42,.1); }
+.poster-wrap { height:245px; position:relative; overflow:hidden; background:linear-gradient(135deg,var(--poster-accent),#1d2831 78%); isolation:isolate; }
+.movie-poster { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.69; mix-blend-mode:screen; filter:saturate(.72); }
+.poster-shade { position:absolute; inset:0; z-index:0; background:linear-gradient(180deg,rgba(19,25,31,.2),transparent 38%,rgba(17,22,27,.93)); }
+.movie-id,.status-badge,.poster-copy,.rating-chip { position:absolute; z-index:1; }
+.movie-id { top:17px; left:18px; font-size:9px; letter-spacing:1.8px; font-weight:700; color:rgba(255,255,255,.74); }
+.status-badge { top:13px; right:14px; font-size:9px; letter-spacing:.15px; padding:7px 10px; font-weight:650; }
+.poster-copy { left:20px; right:56px; bottom:19px; color:#fff; }
+.poster-copy h2 { font-family:Georgia,serif; font-size:clamp(1.4rem,2vw,1.9rem); line-height:.98; letter-spacing:-.7px; margin:5px 0 0; font-weight:700; }
+.poster-kicker { color:#e4bd82; font-size:8px; letter-spacing:2px; font-weight:700; }
+.rating-chip { right:13px; bottom:17px; border-radius:9px; padding:6px 8px; font-size:12px; background:#fff; font-weight:750; box-shadow:0 3px 12px #0002; }
+.card-body { padding:17px 18px 18px; }
+.genre-label { color:#68727d; text-transform:uppercase; letter-spacing:1px; font-size:9px; font-weight:750; }
+.language-label { color:#8b8d92; font-size:10px; }
+.movie-description { color:#727a83; font-size:11px; line-height:1.55; min-height:51px; margin:4px 0 14px; }
+.movie-meta { display:flex; justify-content:space-between; gap:8px; color:#777f88; font-size:9px; border-bottom:1px solid #f0eeeb; padding-bottom:12px; }
+.price-row { display:flex; justify-content:space-between; align-items:center; }
+.old-price { display:block; color:#a2a4a7; font-size:10px; text-decoration:line-through; }
+.current-price { display:block; font-size:17px; font-weight:750; letter-spacing:-.4px; }
+.discount-pill { border-radius:20px; padding:5px 8px; color:#a55839; background:#f9ede5; font-size:9px; font-weight:750; }
+.seat-label { color:#747b83; font-size:9px; margin-bottom:6px; }
+.seat-label>span:last-child { font-weight:750; color:#363c43; }
+.seat-total { color:#a0a2a5; font-weight:400; }
+.progress { height:4px; background:#eceae6; border-radius:8px; }
+.progress-bar { border-radius:8px; }
+.status-message { color:#657b68; font-size:10px; font-weight:650; min-height:15px; }
+.book-button { border:0; border-radius:9px; color:#fff; background:#263b36; padding:10px 13px; font-size:11px; font-weight:700; letter-spacing:.2px; transition:background .2s ease; }
+.book-button:hover { color:white; background:#bc6947; }
+.book-button span { float:right; font-size:14px; line-height:13px; }
+.unavailable-label { border-radius:9px; padding:10px; background:#f5f3f0; color:#8b8c8e; font-size:10px; font-weight:650; text-align:center; }

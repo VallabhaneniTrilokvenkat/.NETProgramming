@@ -1,0 +1,21 @@
+﻿<article class="card movie-card h-100" appMovieHighlight [highlightColor]="'#fff9f1'" [appTrendingMovie]="movie.rating">
+  <div class="poster-wrap" [style.--poster-accent]="movie.accent">
+    <img class="movie-poster" [src]="movie.poster" [alt]="movie.name + ' cinematic poster artwork'" loading="lazy">
+    <div class="poster-shade"></div>
+    <span class="movie-id">FILM Nº {{ movie.id | number:'2.0-0' }}</span>
+    <span class="status-badge badge rounded-pill" [ngClass]="{'bg-success': movie.status === 'Now Showing', 'bg-warning text-dark': movie.status === 'Coming Soon', 'bg-danger': movie.status === 'Housefull'}">{{ movie.status }}</span>
+    <div class="poster-copy"><span class="poster-kicker">A FLICKHOUSE FEATURE</span><h2>{{ movie.name | uppercase }}</h2></div>
+    <div class="rating-chip" [ngStyle]="{'color': movie.rating >= 8 ? '#4ca877' : (movie.rating >= 5 ? '#d88a35' : '#d55353')}" aria-label="Movie rating">★ {{ movie.rating | number:'1.1-1' }}</div>
+  </div>
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex align-items-center justify-content-between gap-2 mb-2"><span class="genre-label">{{ movie.genre | titlecase }}</span><span class="language-label">{{ movie.language | lowercase }}</span></div>
+    <p class="movie-description">{{ movie.description | slice:0:100 }}{{ movie.description.length > 100 ? '…' : '' }}</p>
+    <div class="movie-meta"><span>◷ {{ movie.duration | movieDuration }}</span><span>Release {{ movie.releaseDate | date:'dd-MM-yyyy' }}</span></div>
+    <div class="price-row mt-3"><div><span class="old-price">{{ movie.ticketPrice | currency:'INR':'symbol':'1.0-0' }}</span><span class="current-price" [ngStyle]="{'color': movie.discountPercentage > 0 ? '#b15f3d' : '#242b35'}">{{ movie.ticketPrice | discount:movie.discountPercentage | currency:'INR':'symbol':'1.0-0' }}</span></div><span class="discount-pill" *ngIf="movie.discountPercentage > 0">{{ movie.discountPercentage / 100 | percent:'1.0-0' }} off</span></div>
+    <div class="seats-block mt-3"><div class="d-flex justify-content-between align-items-center seat-label"><span>Seats available</span><span>{{ movie.availableSeats }} <span class="seat-total">/ {{ movie.totalSeats }}</span></span></div><div class="progress" role="progressbar" [attr.aria-valuenow]="movie.availableSeats" [attr.aria-valuemin]="0" [attr.aria-valuemax]="movie.totalSeats"><div class="progress-bar" [style.width.%]="movie.availableSeats / movie.totalSeats * 100" [ngClass]="{'bg-danger': movie.availableSeats === 0, 'bg-warning': movie.availableSeats > 0 && movie.availableSeats <= 5, 'bg-success': movie.availableSeats > 5}"></div></div></div>
+    <div class="status-message mt-3" [ngSwitch]="movie.status"><span *ngSwitchCase="'Now Showing'">✳ Book Your Tickets</span><span *ngSwitchCase="'Coming Soon'">◌ Releasing Soon</span><span *ngSwitchCase="'Housefull'">⌁ Tickets Unavailable</span></div>
+    <div class="mt-auto pt-3"><button *ngIf="movie.availableSeats > 0 && movie.status === 'Now Showing'; else unavailable" class="btn book-button w-100" (click)="book.emit(movie.id)">Book now <span aria-hidden="true">→</span></button><ng-template #unavailable><div class="unavailable-label" *ngIf="movie.availableSeats === 0">Sold Out</div><div class="unavailable-label" *ngIf="movie.availableSeats > 0 && movie.status === 'Coming Soon'">Advance Booking Not Started</div><div class="unavailable-label" *ngIf="movie.availableSeats > 0 && movie.status === 'Housefull'">Tickets unavailable</div></ng-template></div>
+  </div>
+</article>
+
+

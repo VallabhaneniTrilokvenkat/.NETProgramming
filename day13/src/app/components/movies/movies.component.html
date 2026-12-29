@@ -1,0 +1,18 @@
+﻿<section class="hero-section" id="top"><div class="container hero-inner">
+  <div class="hero-copy"><span class="eyebrow"><span class="eyebrow-dot"></span> YOUR LOCAL CINEMA CLUB</span><h1>Good stories.<br><em>Great company.</em></h1><p>Find the film that feels like tonight. Pick a seat, bring your people, and let the lights go down.</p><a href="#movies" class="hero-link">Find your next film <span>↓</span></a></div>
+  <div class="hero-art" aria-hidden="true"><div class="art-sun"></div><div class="art-horizon"></div><div class="art-ribbon ribbon-one"></div><div class="art-ribbon ribbon-two"></div><div class="art-ticket"><span>TONIGHT'S<br>GOOD IDEA</span><b>✳</b></div><span class="art-caption">CURATED FOR YOUR EVENING</span></div>
+</div></section>
+<section class="catalog-section" id="movies"><div class="container">
+  <div class="catalog-heading"><div><span class="section-eyebrow">THE PROGRAMME</span><h2>Now playing <span class="heading-period">.</span></h2><p class="catalog-intro">A handpicked mix of new worlds, old friends, and everything in between.</p></div><div class="showtime-note"><span class="showtime-icon">◷</span><span><b>Pick a showtime</b><small>Good seats go quickly</small></span></div></div>
+  <div class="filter-panel"><div class="filter-title"><span class="filter-icon">⌕</span><div><b>Find your kind of film</b><small>Make tonight yours</small></div></div>
+    <label class="filter-control"><span>LANGUAGE</span><select class="form-select" [(ngModel)]="selectedLanguage" aria-label="Filter by language"><option *ngFor="let language of languages" [value]="language">{{ language }}</option></select></label>
+    <label class="filter-control"><span>SHOWING</span><select class="form-select" [(ngModel)]="selectedStatus" aria-label="Filter by status"><option *ngFor="let status of statuses" [value]="status">{{ status }}</option></select></label>
+    <button class="clear-filter" (click)="clearFilters()">Clear filters <span>↺</span></button>
+  </div>
+  <div class="results-line"><span><b>{{ filteredMovies.length }}</b> films to discover</span><div class="timing-legend"><span><i class="legend-dot"></i> Today's showtimes</span><span class="showtimes"><span *ngFor="let timing of showTimings">{{ timing }}</span></span></div></div>
+  <div class="alert booking-alert" *ngIf="bookingMessage" role="status"><span class="alert-mark">✓</span>{{ bookingMessage }}<button type="button" class="btn-close ms-auto" aria-label="Dismiss" (click)="bookingMessage = ''"></button></div>
+  <div class="row g-4 movie-grid" *ngIf="filteredMovies.length > 0; else noMovies"><div class="col-12 col-sm-6 col-lg-4 col-xl-3" *ngFor="let movie of filteredMovies"><app-movie-card [movie]="movie" (book)="bookMovie($event)"></app-movie-card></div></div>
+  <ng-template #noMovies><div class="empty-state"><span class="empty-icon">◌</span><h3>No movies found</h3><p>Try another language or status to see more films.</p><button class="btn book-button" (click)="clearFilters()">Show all films</button></div></ng-template>
+  <details class="debug-panel" *ngIf="selectedMovie"><summary>Selected movie · debug view</summary><pre>{{ selectedMovie | json }}</pre></details>
+</div></section>
+

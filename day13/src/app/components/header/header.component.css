@@ -1,0 +1,5 @@
+﻿:host { display:block; }
+.site-nav { background:#fcfbf9; border-bottom:1px solid #ebe8e2; }
+.navbar-brand { color:#26332e; font-family:'Playfair Display',Georgia,serif; font-size:20px; font-weight:700; letter-spacing:-.6px; }
+.brand-mark { display:grid; place-items:center; width:29px; height:29px; border-radius:9px 9px 9px 3px; color:#fff; background:#30463c; font-family:Georgia,serif; font-size:16px; font-style:italic; }
+.brand-light { color:#b67150; font-weight:500; }.nav-note { color:#92938e; font-size:10px; }.btn-nav { color:#fff; border:0; border-radius:8px; padding:8px 12px; background:#2f4439; font-size:10px; font-weight:650; }.btn-nav:hover { color:#fff; background:#b96f4d; }.btn-nav span { margin-left:7px; }
