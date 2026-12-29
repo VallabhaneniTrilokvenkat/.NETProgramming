@@ -1,0 +1,30 @@
+.header {
+  background: #1a237e;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+nav { display: flex; gap: 8px; }
+
+nav a {
+  color: #c5cae9;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+
+nav a:hover, nav a.active {
+  background: #3949ab;
+  color: white;
+}

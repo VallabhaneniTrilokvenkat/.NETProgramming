@@ -1,0 +1,26 @@
+<div class="details-page">
+  <a routerLink="/students" class="back-btn">← Back to Students</a>
+
+  <div *ngIf="student; else notFound" class="details-card">
+    <img [src]="student.image" [alt]="student.name" class="avatar" />
+    <div class="info">
+      <h2>{{ student.name }}</h2>
+      <span class="dept-badge">{{ student.department }}</span>
+      <table class="info-table">
+        <tr><td>Roll Number</td><td>{{ student.rollNumber }}</td></tr>
+        <tr><td>Student ID</td><td>{{ student.id }}</td></tr>
+        <tr><td>Department</td><td>{{ student.department }}</td></tr>
+        <tr><td>Year</td><td>Year {{ student.year }}</td></tr>
+        <tr><td>Email</td><td>{{ student.email }}</td></tr>
+        <tr><td>Phone</td><td>{{ student.phone }}</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <ng-template #notFound>
+    <div class="not-found">
+      <h3>Student not found</h3>
+      <p>No student exists with the given ID.</p>
+    </div>
+  </ng-template>
+</div>
