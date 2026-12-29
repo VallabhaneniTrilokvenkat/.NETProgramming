@@ -1,0 +1,17 @@
+<section class="container page-shell py-4 py-lg-5">
+  <div class="page-heading"><div><span class="eyebrow">THE TVMAZE COLLECTION</span><h1>Explore TV Shows</h1><p>Find your next series, from all-time favorites to hidden gems.</p></div><span class="collection-count">{{ filteredShows.length }} titles</span></div>
+  <div class="toolbar card border-0 shadow-sm p-3 p-lg-4 mb-4">
+    <label class="search-box"><span aria-hidden="true">⌕</span><input class="form-control" type="search" placeholder="Search shows by name…" [(ngModel)]="search" (ngModelChange)="searchChanged($event)" aria-label="Search shows"></label>
+    <div class="filter-row">
+      <select class="form-select" aria-label="Filter by language" [(ngModel)]="language"><option value="">All languages</option>@for (item of languages; track item) { <option [value]="item">{{ item }}</option> }</select>
+      <select class="form-select" aria-label="Filter by genre" [(ngModel)]="genre"><option value="">All genres</option>@for (item of genres; track item) { <option [value]="item">{{ item }}</option> }</select>
+      <select class="form-select" aria-label="Filter by minimum rating" [(ngModel)]="rating"><option value="">Any rating</option><option value="6">6+ rated</option><option value="7">7+ rated</option><option value="8">8+ rated</option><option value="9">9+ rated</option></select>
+      <select class="form-select" aria-label="Filter by status" [(ngModel)]="status"><option value="">Any status</option><option>Running</option><option>Ended</option><option>To Be Determined</option><option>In Development</option></select>
+      <button class="btn btn-link clear-button" type="button" (click)="clearFilters()">Clear filters</button>
+    </div>
+  </div>
+  @if (loading) { <div class="loading-state"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading shows…</span></div><p>Finding good stories for you…</p></div> }
+  @if (!loading && error) { <div class="alert alert-warning" role="alert">{{ error }} <button class="btn btn-sm btn-outline-warning ms-2" (click)="searchChanged(search)">Try again</button></div> }
+  @if (!loading && !error && filteredShows.length) { <div class="row g-3 g-lg-4">@for (show of filteredShows; track trackShow($index, show)) { <div class="col-6 col-md-4 col-lg-3"><app-show-card [show]="show" /></div> }</div> }
+  @if (!loading && !error && !filteredShows.length) { <div class="empty-state"><span>◌</span><h2>No Shows Found</h2><p>Try another search or clear a filter to see more titles.</p><button class="btn btn-primary" (click)="search = ''; searchChanged(''); clearFilters()">Show all titles</button></div> }
+</section>

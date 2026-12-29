@@ -1,0 +1,12 @@
+<section class="container py-4 py-lg-5 detail-shell">
+  @if (loading) { <div class="loading-state"><div class="spinner-border text-primary" role="status"></div><p>Loading show details…</p></div> }
+  @if (error) { <div class="alert alert-warning">{{ error }} <a routerLink="/shows" class="alert-link">Back to shows</a></div> }
+  @if (show) { <a routerLink="/shows" class="back-link">← Back to all shows</a><article class="detail-layout mt-3">
+    <img class="detail-poster" [src]="show.image?.original || show.image?.medium || 'https://placehold.co/420x590/17233b/ffffff?text=No+Image'" [alt]="show.name + ' poster'">
+    <div class="detail-copy"><span class="eyebrow">SERIES PROFILE</span><h1>{{ show.name }}</h1><p class="genre-line">{{ show.genres | genreFormat }}</p><div class="rating-line"><span class="big-rating">★ {{ show.rating?.average ?? '—' }}</span><span>{{ show.rating?.average | ratingStatus }}</span></div>
+      <p class="description">{{ show.summary | shortDescription:1200 }}</p>
+      <div class="facts"><div><span>Language</span><strong>{{ show.language || 'Unavailable' }}</strong></div><div><span>Runtime</span><strong>{{ show.runtime | runtimeFormat }}</strong></div><div><span>Status</span><strong>{{ show.status | showStatus }}</strong></div><div><span>Premiered</span><strong>{{ show.premiered ? (show.premiered | date:'mediumDate') : 'Unavailable' }}</strong></div></div>
+      <div class="detail-actions">@if (show.officialSite) { <a class="btn btn-outline-primary" [href]="show.officialSite" target="_blank" rel="noopener">Official Website ↗</a> }<a class="btn btn-primary" [routerLink]="['/shows', show.id, 'episodes']">View Episodes <span aria-hidden="true">→</span></a></div>
+    </div>
+  </article> }
+</section>
