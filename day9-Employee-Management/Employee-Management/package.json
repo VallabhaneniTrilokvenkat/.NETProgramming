@@ -1,0 +1,14 @@
+{
+  "name": "employee-management",
+  "version": "1.0.0",
+  "description": "TypeScript Employee Management practical task",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}
